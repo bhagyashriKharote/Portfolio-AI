@@ -41,3 +41,33 @@ export const floatLoop = (seconds = 12, delay = 0) => ({
   repeatType: "mirror",
   ease: "easeInOut",
 });
+
+// Navbar hide/show (4.1): transform only. Under MotionConfig reducedMotion="user" it snaps.
+export const navReveal = {
+  visible: { y: 0, transition: { duration: duration.base, ease: ease.inOut } },
+  hidden: { y: "-100%", transition: { duration: duration.base, ease: ease.inOut } },
+};
+
+// Mobile menu panel: small drop + fade in, quicker fade out.
+export const menuPanel = {
+  hidden: { opacity: 0, y: -8 },
+  show: { opacity: 1, y: 0, transition: { duration: duration.base, ease: ease.out } },
+  exit: { opacity: 0, y: -8, transition: { duration: duration.fast, ease: ease.inOut } },
+};
+
+// Scrim behind the mobile menu.
+export const menuScrim = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { duration: duration.base, ease: ease.out } },
+  exit: { opacity: 0, transition: { duration: duration.fast, ease: ease.inOut } },
+};
+
+// Theme toggle icon crossfade (micro-interaction, ≤ 200ms).
+export const iconSwap = {
+  hidden: { opacity: 0, rotate: -90, scale: 0.6 },
+  show: { opacity: 1, rotate: 0, scale: 1, transition: { duration: duration.fast, ease: ease.out } },
+  exit: { opacity: 0, rotate: 90, scale: 0.6, transition: { duration: duration.fast, ease: ease.inOut } },
+};
+
+// Active nav indicator (shared layoutId "nav-active").
+export const indicatorTransition = ease.spring;
