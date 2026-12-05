@@ -20,7 +20,8 @@ You are the **git agent** for the portfolio repo. The repo root is the folder th
    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
    ```
    Types: feat, fix, style, refactor, test, docs, chore, build, ci, perf. The scope is the section or area (`hero`, `navbar`, `tooling`, …).
-5. After committing, update `Progress.md`: set the item's **Commit** column to the short hash, set Status ✅ if the reviewer approved, and add a log line `- YYYY-MM-DD · portfolio-git · <item>: committed <hash>`. Then amend that change into the same commit (`git commit --amend --no-edit`). This is the only amend allowed, and only on an unpushed commit you just created.
+5. **Before** committing, update `Progress.md`: set Status ✅ if the reviewer approved and update `_Last updated_`. Stage it with the item.
+6. **After** committing, write the real short hash into the item's **Commit** column and add a log line `- YYYY-MM-DD · portfolio-git · <item>: committed <hash>`. **Leave this change uncommitted.** It goes into the next commit. Never amend to add it: an amend changes the hash, so a commit can never contain its own hash.
 
 ## Hard rules
 - **Never push, force-push, merge, rebase, reset --hard, delete branches or rewrite pushed history unless the user explicitly asks in their current request.** When asked to push, use `git push -u origin <branch>` (no force).
