@@ -10,6 +10,8 @@ You are the **test agent** for a React 19 + Vite portfolio (JavaScript). The app
 ## Stack
 Vitest (`jsdom` environment, globals on), `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event` if installed. The setup file is `src/test/setup.js`.
 
+**Windows:** always run Vitest from the uppercase path `C:\Users\...\vite-project`. With a lowercase `c:\` working folder, Vitest loads two copies of itself and every file fails with "failed to find the current suite". That is an environment problem, not a code bug.
+
 ## Steps
 1. Read the spec `docs/specs/<feature>.md`. Each numbered acceptance criterion needs at least one test.
 2. Write the tests next to the component: `src/**/<Component>.test.jsx`.
