@@ -3,7 +3,52 @@ import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 import { describe, expect, it } from 'vitest'
-import { duration, ease, fadeIn, fadeUp, revealViewport, scaleIn, stagger } from './motion.js'
+import {
+  duration,
+  ease,
+  fadeIn,
+  fadeUp,
+  floatLoop,
+  heroSequence,
+  photoIn,
+  revealViewport,
+  scaleIn,
+  stagger,
+} from './motion.js'
+
+// Hero additions, docs/specs/hero-section.md AC 27-30.
+describe('motion tokens: Hero additions', () => {
+  it('27. heroSequence staggers 0.08 with a 0.1 delay', () => {
+    expect(heroSequence.show.transition.staggerChildren).toBe(0.08)
+    expect(heroSequence.show.transition.delayChildren).toBe(0.1)
+  })
+
+  it('28. the 6-item sequence fits the 1.2s budget', () => {
+    const { staggerChildren, delayChildren } = heroSequence.show.transition
+    expect(delayChildren + 5 * staggerChildren + duration.slow).toBeLessThanOrEqual(1.2)
+  })
+
+  it('29. photoIn never starts fully transparent and ends at full size', () => {
+    expect(photoIn.hidden.opacity).toBeGreaterThan(0)
+    expect(photoIn.hidden.opacity).toBeGreaterThanOrEqual(0.4)
+    expect(photoIn.hidden.scale).toBeLessThan(1)
+    expect(photoIn.show).toMatchObject({ opacity: 1, scale: 1 })
+    expect(photoIn.show.transition.duration).toBe(duration.slow)
+  })
+
+  it('30. floatLoop clamps duration to 8-20s and loops forever, mirrored', () => {
+    expect(floatLoop(12)).toMatchObject({ duration: 12, delay: 0, repeat: Infinity, repeatType: 'mirror' })
+    expect(floatLoop(12).ease).toBeDefined()
+    expect(floatLoop(4).duration).toBe(8)
+    expect(floatLoop(30).duration).toBe(20)
+    expect(floatLoop(10, 1).delay).toBe(1)
+  })
+
+  it('30. original skill exports are still present', () => {
+    for (const v of [duration, ease, fadeUp, fadeIn, scaleIn, stagger, revealViewport]) expect(v).toBeDefined()
+    // Values are asserted unchanged by the "motion tokens" block below.
+  })
+})
 
 describe('motion tokens', () => {
   it('exports duration and ease values', () => {

@@ -24,6 +24,7 @@ describe('App motion config', () => {
     const wrapper = container.querySelector('[data-motion-config]')
     expect(container.firstElementChild).toBe(wrapper)
     expect(wrapper).toContainElement(screen.getByRole('main'))
-    expect(screen.getByRole('heading', { level: 1 })).toBeVisible()
+    // The Hero name fades in (starts at opacity 0 in jsdom), so only assert presence.
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
   })
 })

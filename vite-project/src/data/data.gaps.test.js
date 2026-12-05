@@ -25,7 +25,7 @@ describe('data (gaps)', () => {
     expect(typeof profile.yearsOfExperience).toBe('number')
     expect(typeof profile.cta).toBe('object')
     expect(Object.keys(profile).sort()).toEqual(
-      ['name', 'initials', 'role', 'tagline', 'pitch', 'location', 'email', 'yearsOfExperience', 'photo', 'photoAlt', 'resumeUrl', 'cta'].sort(),
+      ['name', 'initials', 'role', 'tagline', 'pitch', 'location', 'email', 'yearsOfExperience', 'photo', 'photoAlt', 'resumeUrl', 'cta', 'availability'].sort(),
     )
     expect(profile.role).toBe('SAP UI5 / Fiori Consultant')
   })

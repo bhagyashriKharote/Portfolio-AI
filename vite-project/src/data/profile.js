@@ -13,6 +13,7 @@ const profile = {
   photoAlt: 'Placeholder portrait of Alex Morgan', // TODO(user)
   resumeUrl: '/resume.pdf', // TODO(user)
   cta: { projects: 'View Projects', resume: 'Download Resume' }, // TODO(user)
+  availability: 'Open to new Fiori projects', // TODO(user) — set to '' to hide the badge
 }
 
 export default profile

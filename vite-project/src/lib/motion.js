@@ -22,3 +22,22 @@ export const stagger = (step = 0.08, delay = 0) => ({
   show: { transition: { staggerChildren: step, delayChildren: delay } },
 });
 export const revealViewport = { once: true, amount: 0.2 };
+
+// Hero entrance: up to 6 children (badge, name, role, pitch, actions, photo).
+// Budget: 0.1 + 5 × 0.08 + duration.slow (0.6) = 1.1s ≤ 1.2s
+export const heroSequence = stagger(0.08, 0.1);
+
+// Photo entrance: never starts fully transparent (keeps it an LCP candidate from first paint).
+export const photoIn = {
+  hidden: { opacity: 0.4, scale: 0.92 },
+  show: { opacity: 1, scale: 1, transition: { duration: duration.slow, ease: ease.out } },
+};
+
+// Transition for decorative background loops; duration clamped to 8–20s per the skill.
+export const floatLoop = (seconds = 12, delay = 0) => ({
+  duration: Math.min(20, Math.max(8, seconds)),
+  delay,
+  repeat: Infinity,
+  repeatType: "mirror",
+  ease: "easeInOut",
+});

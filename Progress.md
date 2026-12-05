@@ -9,12 +9,12 @@ Status: ⬜ Not started · 🟡 In progress · 🔵 In review · ✅ Done · ⛔
 | Step | Item | Status | Plan | Spec | Tests | Reviewed | Commit |
 |---|---|---|---|---|---|---|---|
 | 0 | Tooling: skills, sub-agents, Progress.md, git, Vitest | ✅ Done | — | — | — | — | 1a3fdaf |
-| 1 | Housekeeping: rename, meta/SEO, remove demo content | ✅ Done | [plan](docs/plans/foundation.md) (tasks 1–3) | [spec](docs/specs/foundation.md) (Step 1) | 99/99 ✅ | ✅ | |
-| 2 | Tailwind CSS v4, theme tokens, dark mode, folder structure | ✅ Done | [plan](docs/plans/foundation.md) (tasks 4–11) | [spec](docs/specs/foundation.md) (Step 2) | 99/99 ✅ | ✅ | |
-| 3 | Content data layer (`src/data/*.js`) | ✅ Done | [plan](docs/plans/foundation.md) (tasks 12–19) | [spec](docs/specs/foundation.md) (Step 3) | 99/99 ✅ | ✅ | |
+| 1 | Housekeeping: rename, meta/SEO, remove demo content | ✅ Done | [plan](docs/plans/foundation.md) (tasks 1–3) | [spec](docs/specs/foundation.md) (Step 1) | 99/99 ✅ | ✅ | 5101930 |
+| 2 | Tailwind CSS v4, theme tokens, dark mode, folder structure | ✅ Done | [plan](docs/plans/foundation.md) (tasks 4–11) | [spec](docs/specs/foundation.md) (Step 2) | 99/99 ✅ | ✅ | 5101930 |
+| 3 | Content data layer (`src/data/*.js`) | ✅ Done | [plan](docs/plans/foundation.md) (tasks 12–19) | [spec](docs/specs/foundation.md) (Step 3) | 99/99 ✅ | ✅ | 5101930 |
 | 4.1 | Navbar (sticky, scroll-spy, mobile menu, theme toggle) | ⬜ Not started | | | | | |
 | 4.2 | Footer | ⬜ Not started | | | | | |
-| 5.1 | Hero section | 🟡 In progress | [plan](docs/plans/hero-section.md) | [spec](docs/specs/hero-section.md) | | | |
+| 5.1 | Hero section | ✅ Done | [plan](docs/plans/hero-section.md) | [spec](docs/specs/hero-section.md) | 71/71 ✅ | ✅ | |
 | 5.2 | About section | ⬜ Not started | | | | | |
 | 5.3 | Skills section | ⬜ Not started | | | | | |
 | 5.4 | Experience timeline | ⬜ Not started | | | | | |
@@ -26,9 +26,13 @@ Status: ⬜ Not started · 🟡 In progress · 🔵 In review · ✅ Done · ⛔
 
 ## Current focus
 - Steps 1–3 foundation: plan written ([docs/plans/foundation.md](docs/plans/foundation.md), 19 one-commit tasks); next is spec/implementation. Dummy SAP UI5/Fiori consultant content.
-- 5.1 Hero: plan written; implementation is gated on Steps 1–3 (Tailwind, `motion` + `src/lib/motion.js`, `src/data/profile.js`, folder structure).
+- 5.1 Hero: implemented and tested (71/71, full suite 170/170); `availability` added to `profile.js` and the two affected existing tests updated. Next: review, then manual checks AC 43–48.
 
 ## Log (newest first)
+- 2026-12-05 · portfolio-reviewer · 5.1 Hero section: approved, 3 findings (2 minor, 1 nit); lint + build green, 170/170; AC 43–48 manual, not verified
+- 2026-12-05 · portfolio-tester · 5.1 Hero section: 71 tests (AC 1–42; 43–48 manual), all passing; full suite 170/170
+- 2026-12-05 · portfolio-implementer · 5.1 Hero section: Hero section (#home), Button, SocialLinks, BlobPortrait (rotating blob mask + brand halo), HeroBackground (dot grid, brand fields, launchpad tiles), heroSequence/photoIn/floatLoop in motion.js, Hero mounted in App; lint + build green, 98/99 tests (App.motion.test h1 toBeVisible needs update)
+- 2026-12-05 · portfolio-git · 1–3 Foundation: committed 5101930, pushed to origin/main
 - 2026-12-05 · portfolio-reviewer · 1–3 Foundation: approved, 2 findings
 - 2026-12-04 · portfolio-tester · 1–3 Foundation: 99 tests (79 new in 5 files), all passing; lint + build gates green, 9 woff2, no Google Fonts
 - 2026-12-04 · portfolio-implementer · 1–3 Foundation: package renamed, demo removed, index.html metadata + no-flash theme script, monogram favicon, Tailwind v4 tokens/dark mode/base styles, self-hosted Sora/Inter, useTheme hook + tests, motion.js tokens, MotionConfig, dummy data files + tests, placeholder SVGs, resume.pdf, .gitattributes
