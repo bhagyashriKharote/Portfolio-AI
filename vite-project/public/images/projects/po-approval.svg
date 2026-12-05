@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <!-- DUMMY CONTENT — replace with real screenshot -->
+  <rect width="1600" height="1000" fill="#EBF5FF"/>
+  <rect width="1600" height="120" fill="#0070F2"/>
+  <rect x="80" y="200" width="520" height="720" rx="24" fill="#FFFFFF"/>
+  <rect x="640" y="200" width="880" height="300" rx="24" fill="#D6EBFF"/>
+  <rect x="640" y="540" width="880" height="380" rx="24" fill="#ADD5FF"/>
+</svg>

@@ -2,9 +2,32 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>vite-project</title>
+    <!-- No-flash theme: keep in sync with src/hooks/useTheme.js (storage key 'theme'). -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+    <title>Alex Morgan · SAP UI5 / Fiori Consultant</title>
+    <meta name="description" content="Alex Morgan is an SAP UI5 and Fiori consultant who designs and builds Fiori Elements, freestyle UI5 and BTP apps that make enterprise work faster and clearer." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F6F7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1620" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Alex Morgan · SAP UI5 / Fiori Consultant" />
+    <meta property="og:description" content="Alex Morgan is an SAP UI5 and Fiori consultant who designs and builds Fiori Elements, freestyle UI5 and BTP apps that make enterprise work faster and clearer." />
+    <meta property="og:site_name" content="Alex Morgan" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alex Morgan · SAP UI5 / Fiori Consultant" />
+    <meta name="twitter:description" content="Alex Morgan is an SAP UI5 and Fiori consultant who designs and builds Fiori Elements, freestyle UI5 and BTP apps that make enterprise work faster and clearer." />
+    <!-- TODO(deploy): absolute og:url / og:image -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
     <div id="root"></div>
