@@ -34,11 +34,12 @@ describe('App layout', () => {
     expect(mains[0].contains(footers[0])).toBe(false)
   })
 
-  it('54. today the Primary nav has only "Home" and there is no Contact link', () => {
+  it('54. today the Primary nav has "Home" and "About" and there is no Contact link', () => {
     render(<App />)
     const links = within(screen.getByRole('navigation', { name: 'Primary' })).getAllByRole('link')
-    expect(links).toHaveLength(1)
+    expect(links.map((link) => link.textContent.trim())).toEqual(['Home', 'About'])
     expect(links[0]).toHaveAccessibleName('Home')
+    expect(links[1]).toHaveAccessibleName('About')
     expect(screen.queryByRole('link', { name: 'Contact' })).toBeNull()
   })
 
